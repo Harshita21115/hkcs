@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hindustani Kisaan Credit Score (HKCS)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --primary: #1b5e20;
+        --primary-light: #4caf50;
+        --primary-dark: #0b3d0e;
+        --bg: #f4f7f6;
+        --card-bg: #ffffff;
+        --text-main: #1f2933;
+        --border: #d0d7de;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(34, 197, 94, 0.3), transparent 55%),
+          radial-gradient(circle at bottom right, rgba(132, 204, 22, 0.25), #f1f8e9);
+        color: var(--text-main);
+      }
+      .app-shell {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      header {
+        background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+        color: white;
+        padding: 0.75rem 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-weight: 600;
+      }
+      .brand-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 30%, #c8e6c9, #2e7d32);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+      }
+      nav {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .nav-link {
+        padding: 0.4rem 0.8rem;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        font-size: 0.9rem;
+        cursor: pointer;
+        background: transparent;
+        color: #e0f2f1;
+      }
+      .nav-link.active {
+        background: #e8f5e9;
+        color: var(--primary-dark);
+        border-color: rgba(255, 255, 255, 0.5);
+      }
+      .nav-link:hover {
+        background: rgba(232, 245, 233, 0.2);
+      }
+      .lang-select {
+        padding: 0.25rem 0.6rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        background: rgba(0, 0, 0, 0.08);
+        color: white;
+        font-size: 0.8rem;
+      }
+      main {
+        flex: 1;
+        padding: 1.75rem 1.5rem 1.5rem;
+        max-width: 1080px;
+        width: 100%;
+        margin: 0 auto;
+      }
+      .hero {
+        position: relative;
+        margin-bottom: 1.25rem;
+        border-radius: 1.5rem;
+        overflow: hidden;
+        background: linear-gradient(
+            115deg,
+            rgba(15, 118, 110, 0.8),
+            rgba(21, 128, 61, 0.9)
+          ),
+          url("https://unsplash.com/photos/green-corn-maize-plants-on-a-field-agricultural-landscape-m6xWSjiQaww")
+            center/cover no-repeat;
+        color: #ecfdf5;
+        box-shadow: 0 24px 60px rgba(22, 101, 52, 0.55);
+        display: grid;
+        grid-template-columns: minmax(0, 2.3fr) minmax(0, 2fr);
+      }
+      @media (max-width: 880px) {
+        .hero {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .hero-content {
+        padding: 1.4rem 1.6rem 1.6rem;
+        backdrop-filter: blur(3px);
+      }
+      .hero-kpi-panel {
+        padding: 1.1rem 1.25rem;
+        background: linear-gradient(
+          145deg,
+          rgba(236, 253, 245, 0.96),
+          rgba(254, 249, 195, 0.96)
+        );
+        color: #064e3b;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      .hero-ribbon {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        background: rgba(209, 250, 229, 0.16);
+        border-radius: 999px;
+        padding: 0.22rem 0.7rem;
+        font-size: 0.75rem;
+        border: 1px solid rgba(187, 247, 208, 0.7);
+      }
+      .hero-ribbon-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #bbf7d0;
+        box-shadow: 0 0 0 5px rgba(74, 222, 128, 0.45);
+      }
+      .hero-title {
+        font-size: clamp(1.45rem, 2.3vw, 1.8rem);
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        margin-top: 0.35rem;
+      }
+      .hero-subtitle {
+        font-size: 0.9rem;
+        max-width: 28rem;
+        margin-top: 0.4rem;
+        opacity: 0.93;
+      }
+      .hero-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 0.7rem;
+      }
+      .hero-tag {
+        font-size: 0.72rem;
+        padding: 0.22rem 0.6rem;
+        border-radius: 999px;
+        background: rgba(22, 163, 74, 0.18);
+        border: 1px solid rgba(187, 247, 208, 0.8);
+      }
+      .hero-overlay-image {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+      }
+      .hero-photo {
+        position: absolute;
+        inset: 0.6rem 0.7rem 0.7rem 0;
+        border-radius: 1.3rem;
+        background:
+          linear-gradient(180deg, rgba(15, 118, 110, 0.1), rgba(22, 163, 74, 0.18)),
+          url("https://plus.unsplash.com/premium_photo-1661962692059-55d5a4319814?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D")
+            center/cover no-repeat;
+        box-shadow: 0 22px 50px rgba(22, 63, 26, 0.9);
+        border: 1px solid rgba(209, 250, 229, 0.85);
+      }
+      .hero-photo-stats {
+        position: absolute;
+        bottom: 0.85rem;
+        left: 0.95rem;
+        right: 1.2rem;
+        border-radius: 0.9rem;
+        padding: 0.55rem 0.7rem;
+        background: rgba(248, 250, 252, 0.96);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.78rem;
+      }
+      .hero-photo-chip {
+        padding: 0.16rem 0.55rem;
+        border-radius: 999px;
+        background: #e0f2fe;
+        color: #1d4ed8;
+        border: 1px solid #bfdbfe;
+        font-size: 0.7rem;
+      }
+      .hero-photo-kpi {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0.1rem;
+      }
+      .hero-photo-kpi span:first-child {
+        font-size: 0.7rem;
+        color: #6b7280;
+      }
+      .hero-photo-kpi span:last-child {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #064e3b;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr);
+        gap: 1.5rem;
+      }
+      @media (max-width: 900px) {
+        .layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      .card {
+        background: var(--card-bg);
+        border-radius: 1.1rem;
+        padding: 1.2rem 1.3rem;
+        box-shadow: 0 18px 45px rgba(15, 23, 42, 0.1);
+        border: 1px solid rgba(224, 242, 241, 0.9);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+      .card-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+      }
+      .pill {
+        border-radius: 999px;
+        padding: 0.25rem 0.7rem;
+        font-size: 0.75rem;
+        background: #e8f5e9;
+        color: var(--primary-dark);
+        border: 1px solid #c8e6c9;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.8rem 0.9rem;
+      }
+      @media (max-width: 700px) {
+        .form-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      label {
+        font-size: 0.85rem;
+        font-weight: 500;
+        margin-bottom: 0.25rem;
+        display: block;
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 0.5rem 0.65rem;
+        border-radius: 0.6rem;
+        border: 1px solid var(--border);
+        font-size: 0.9rem;
+        outline: none;
+        transition: border-color 0.14s ease, box-shadow 0.14s ease;
+        background: #fefefe;
+      }
+      input:focus,
+      select:focus {
+        border-color: var(--primary-light);
+        box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+      }
+      button.primary {
+        padding: 0.6rem 1.1rem;
+        border-radius: 999px;
+        border: none;
+        background: linear-gradient(135deg, var(--primary), var(--primary-light));
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        margin-top: 0.5rem;
+      }
+      button.primary:disabled {
+        opacity: 0.6;
+        cursor: default;
+      }
+      button.primary:hover:not(:disabled) {
+        filter: brightness(1.03);
+        transform: translateY(-0.5px);
+      }
+      .chips-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        margin: 0.5rem 0;
+      }
+      .chip {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.55rem;
+        border-radius: 999px;
+        border: 1px solid #d7ccc8;
+        background: #fff3e0;
+      }
+      .muted {
+        font-size: 0.8rem;
+        color: #6b7280;
+      }
+      .score-badge {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--primary-dark);
+      }
+      .score-grade {
+        font-size: 0.9rem;
+        font-weight: 500;
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+        background: #e3f2fd;
+        color: #1565c0;
+      }
+      .table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+        margin-top: 0.5rem;
+      }
+      .table th,
+      .table td {
+        padding: 0.4rem 0.5rem;
+        border-bottom: 1px solid #e5e7eb;
+        text-align: left;
+      }
+      .tag {
+        display: inline-block;
+        padding: 0.18rem 0.55rem;
+        border-radius: 999px;
+        font-size: 0.7rem;
+        border: 1px solid #cbd5e1;
+        background: #eff6ff;
+        color: #1d4ed8;
+      }
+      .badge-soft {
+        background: #fff7ed;
+        border-radius: 999px;
+        padding: 0.18rem 0.55rem;
+        font-size: 0.75rem;
+        border: 1px solid #fed7aa;
+        color: #c05621;
+      }
+      .stack-v {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .stack-v-tight {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+      .stack-h {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .pill-soft {
+        border-radius: 999px;
+        padding: 0.25rem 0.55rem;
+        background: #eef2ff;
+        color: #3730a3;
+        font-size: 0.75rem;
+      }
+      .callout {
+        border-radius: 0.9rem;
+        padding: 0.7rem 0.8rem;
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        font-size: 0.8rem;
+      }
+      footer {
+        text-align: center;
+        padding: 0.75rem;
+        font-size: 0.75rem;
+        color: #6b7280;
+      }
+      .auth-card {
+        max-width: 420px;
+        margin: 0 auto;
+      }
+      .error-text {
+        color: #b91c1c;
+        font-size: 0.8rem;
+      }
+      .success-text {
+        color: #166534;
+        font-size: 0.8rem;
+      }
+      .list {
+        padding-left: 1.05rem;
+        margin: 0.3rem 0;
+      }
+      .list li {
+        margin-bottom: 0.2rem;
+        font-size: 0.8rem;
+      }
+      .admin-table {
+        max-height: 280px;
+        overflow: auto;
+        border-radius: 0.75rem;
+        border: 1px solid #e5e7eb;
+      }
+    </style>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script crossorigin src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const API_BASE = "http://localhost:4000/api";
+
+      // --- Simple i18n dictionary (extensible) ---
+      const translations = {
+        en: {
+          home: "Home",
+          loanChecker: "Loan Checker",
+          admin: "Admin",
+          login: "Login",
+          logout: "Logout",
+          hkcsSubtitle:
+            "AI-inspired rule engine for assessing Hindustani farmers' creditworthiness.",
+          quickStats: "Quick glance at your farm risk profile and HKCS score.",
+          farmerName: "Farmer name",
+          landArea: "Land area (acres)",
+          repaymentHistory: "Repayment history",
+          cropType: "Crop type",
+          irrigationSource: "Irrigation source",
+          cultivationCost: "Scale of finance (₹)",
+          yieldIndex: "Farm income (₹/year)",
+          marketRiskIndex: "Market risk (Low / Medium / High)",
+          runLoanCheck: "Run loan eligibility check",
+          explanationTitle: "Why is my score like this?",
+          recommendationsTitle: "How can I improve my HKCS?",
+          adminSubtitle:
+            "Monitor recent HKCS checks and understand portfolio risk.",
+          username: "Username",
+          password: "Password",
+          language: "Language",
+        },
+        hi: {
+          home: "होम",
+          loanChecker: "ऋण पात्रता चेकर",
+          admin: "एडमिन",
+          login: "लॉगिन",
+          logout: "लॉगआउट",
+          hkcsSubtitle:
+            "हिंदुस्तानी किसानों की साख आँकने के लिए नियम-आधारित इंजन।",
+          quickStats: "आपके खेत के जोखिम और HKCS स्कोर की त्वरित झलक।",
+          farmerName: "किसान का नाम",
+          landArea: "जमीन (एकड़)",
+          repaymentHistory: "भुगतान इतिहास",
+          cropType: "फसल प्रकार",
+          irrigationSource: "सिंचाई स्रोत",
+          cultivationCost: "वित्त सीमा (₹)",
+          yieldIndex: "कृषि आय (₹/वर्ष)",
+          marketRiskIndex: "बाजार जोखिम (कम / मध्यम / उच्च)",
+          runLoanCheck: "ऋण पात्रता जाँचें",
+          explanationTitle: "मेरा स्कोर ऐसा क्यों है?",
+          recommendationsTitle: "मैं अपना HKCS कैसे सुधारूं?",
+          adminSubtitle:
+            "हाल की HKCS जाँचें देखें और पोर्टफोलियो जोखिम समझें।",
+          username: "उपयोगकर्ता नाम",
+          password: "पासवर्ड",
+          language: "भाषा",
+        },
+      };
+
+      const LangContext = React.createContext({
+        lang: "en",
+        t: (k) => translations.en[k] || k,
+        setLang: () => {},
+      });
+
+      function useLang() {
+        return React.useContext(LangContext);
+      }
+
+      function AppShell() {
+        const [view, setView] = React.useState("home");
+        const [lang, setLang] = React.useState("en");
+        const [auth, setAuth] = React.useState({
+          token: null,
+          role: null,
+          username: null,
+        });
+        const t = (key) => translations[lang][key] || translations.en[key] || key;
+
+        const value = React.useMemo(
+          () => ({ lang, setLang, t }),
+          [lang]
+        );
+
+        const isAdmin = auth.role === "admin";
+
+        let content = null;
+        if (view === "home") {
+          content = <HomePage />;
+        } else if (view === "loan") {
+          content = <LoanCheckerPage />;
+        } else if (view === "admin") {
+          content = isAdmin ? (
+            <AdminPage />
+          ) : (
+            <div className="card">
+              <div className="card-header">
+                <div className="card-title">Admin</div>
+              </div>
+              <p className="muted">
+                Only admin users can access this dashboard. Please login as
+                `admin`.
+              </p>
+            </div>
+          );
+        } else if (view === "auth") {
+          content = <AuthPage onLogin={setAuth} />;
+        }
+
+        return (
+          <LangContext.Provider value={value}>
+            <div className="app-shell">
+              <header>
+                <div className="brand">
+                  <div className="brand-icon">HK</div>
+                  <div>
+                    <div>Hindustani Kisaan Credit Score</div>
+                    <div style={{ fontSize: "0.78rem", opacity: 0.8 }}>
+                      ML-inspired rule engine for rural credit
+                    </div>
+                  </div>
+                </div>
+                <nav>
+                  <button
+                    className={
+                      "nav-link" + (view === "home" ? " active" : "")
+                    }
+                    onClick={() => setView("home")}
+                  >
+                    {t("home")}
+                  </button>
+                  <button
+                    className={
+                      "nav-link" + (view === "loan" ? " active" : "")
+                    }
+                    onClick={() => setView("loan")}
+                  >
+                    {t("loanChecker")}
+                  </button>
+                  <button
+                    className={
+                      "nav-link" + (view === "admin" ? " active" : "")
+                    }
+                    onClick={() => setView("admin")}
+                  >
+                    {t("admin")}
+                  </button>
+                  <button
+                    className={
+                      "nav-link" + (view === "auth" ? " active" : "")
+                    }
+                    onClick={() => setView("auth")}
+                  >
+                    {auth.token ? t("logout") : t("login")}
+                  </button>
+                  <select
+                    className="lang-select"
+                    value={lang}
+                    onChange={(e) => setLang(e.target.value)}
+                  >
+                    <option value="en">English</option>
+                    <option value="hi">हिन्दी</option>
+                  </select>
+                </nav>
+              </header>
+              <main>
+                {view === "home" && (
+                  <section className="hero">
+                    <div className="hero-content">
+                      <div className="hero-ribbon">
+                        <span className="hero-ribbon-dot" />
+                        <span>Built for Indian farmland realities</span>
+                      </div>
+                      <h1 className="hero-title">
+                        Smarter credit for Hindustani kisaan – grounded in field
+                        data, not just forms.
+                      </h1>
+                      <p className="hero-subtitle">
+                        HKCS blends land size, crops, irrigation, yields and
+                        repayment discipline into a single transparent score so
+                        that farmers and lenders can talk in the same simple
+                        language.
+                      </p>
+                      <div className="hero-tags">
+                        <span className="hero-tag">Monsoon &amp; irrigation aware</span>
+                        <span className="hero-tag">Risk-graded loan insight</span>
+                        <span className="hero-tag">Farmer-friendly explanations</span>
+                      </div>
+                    </div>
+                    <div className="hero-overlay-image" aria-hidden="true">
+                      <div className="hero-photo">
+                        <div className="hero-photo-stats">
+                          <div>
+                            <div style={{ fontWeight: 600, fontSize: "0.8rem" }}>
+                              Maharashtra · Sugarcane + Wheat
+                            </div>
+                            <div style={{ fontSize: "0.72rem", color: "#4b5563" }}>
+                              Drip irrigated, on-time repayments for 3 years
+                            </div>
+                          </div>
+                          <div className="hero-photo-kpi">
+                            <span>Typical HKCS band</span>
+                            <span>78–84 · Grade A</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                )}
+                {content}
+              </main>
+              <footer>
+                HKCS demo · Extend with MongoDB + JWT for full MERN stack.
+              </footer>
+            </div>
+          </LangContext.Provider>
+        );
+      }
+
+      function HomePage() {
+        const { t } = useLang();
+        return (
+          <div className="layout">
+            <div className="card">
+              <div className="card-header">
+                <div className="stack-v-tight">
+                  <div className="card-title">
+                    Hindustani Kisaan Credit Score (HKCS)
+                  </div>
+                  <span className="muted">{t("hkcsSubtitle")}</span>
+                </div>
+                <span className="pill">Pilot · Rule-based ML</span>
+              </div>
+              <div className="stack-v">
+                <div className="callout">
+                  <strong>What it does:</strong> combines farm size, repayment
+                  history, crop type, irrigation, yield and market risk into a
+                  single HKCS score for credit decisions.
+                </div>
+                <ul className="list">
+                  <li>Transparent rule engine instead of a black-box model.</li>
+                  <li>
+                    Farmer-facing explanation of why their score is high or low.
+                  </li>
+                  <li>
+                    Actionable recommendations to improve eligibility before
+                    applying.
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div className="card">
+              <div className="card-header">
+                <div className="card-title">{t("quickStats")}</div>
+                <span className="tag">Demo only</span>
+              </div>
+              <div className="stack-v">
+                <div className="stack-h">
+                  <div>
+                    <div className="muted">Typical strong profile</div>
+                    <div className="score-badge">82</div>
+                  </div>
+                  <span className="score-grade">A - Excellent</span>
+                </div>
+                <div className="chips-row">
+                  <span className="chip">4–10 acres irrigated</span>
+                  <span className="chip">On-time repayments</span>
+                  <span className="chip">Cash crops (Cotton, Sugarcane)</span>
+                  <span className="chip">Market risk &lt; 2</span>
+                </div>
+                <p className="muted">
+                  Use the Loan Checker page to enter your own farm details and
+                  generate an HKCS score in real time.
+                </p>
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      function LoanCheckerPage() {
+        const { t } = useLang();
+        const [form, setForm] = React.useState({
+          Aadhaar_ID: "",
+          Cultivated_Land_Area_acres: "",
+          Land_Ownership: "Owned",
+          Previous_Repayment_History: "On-Time",
+          Crop_Type: "Rice",
+          Cropping_Pattern: "Single",
+          Irrigation_Source: "Canal",
+          Scale_of_Finance_INR: "",
+          Farm_Income_Annual_INR: "",
+          Market_Risk: "High",
+        });
+        const [loading, setLoading] = React.useState(false);
+        const [error, setError] = React.useState(null);
+        const [result, setResult] = React.useState(null);
+
+        function handleChange(e) {
+          const { name, value } = e.target;
+          setForm((f) => ({ ...f, [name]: value }));
+        }
+
+        async function handleSubmit(e) {
+          e.preventDefault();
+          setLoading(true);
+          setError(null);
+          setResult(null);
+          try {
+            const payload = {
+              ...form,
+              Cultivated_Land_Area_acres: Number(
+                form.Cultivated_Land_Area_acres
+              ),
+              Scale_of_Finance_INR: Number(form.Scale_of_Finance_INR),
+              Farm_Income_Annual_INR: Number(form.Farm_Income_Annual_INR),
+            };
+            const res = await fetch(`${API_BASE}/hkcs/score`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload),
+            });
+            const data = await res.json();
+            if (!res.ok) {
+              throw new Error(data.message || "Failed to calculate score");
+            }
+            setResult(data);
+          } catch (err) {
+            setError(err.message);
+          } finally {
+            setLoading(false);
+          }
+        }
+
+        return (
+          <div className="layout">
+            <div className="card">
+              <div className="card-header">
+                <div className="stack-v-tight">
+                  <div className="card-title">{t("loanChecker")}</div>
+                  <span className="muted">
+                    Fill in your farm and repayment details to generate HKCS.
+                  </span>
+                </div>
+                <span className="pill-soft">Farmer view</span>
+              </div>
+              <form className="stack-v" onSubmit={handleSubmit}>
+                <div className="form-grid">
+                  <div>
+                    <label>Aadhaar ID</label>
+                    <input
+                      name="Aadhaar_ID"
+                      value={form.Aadhaar_ID}
+                      onChange={handleChange}
+                      placeholder="e.g. 1111"
+                    />
+                  </div>
+                  <div>
+                    <label>Cultivated land area (acres)</label>
+                    <input
+                      type="number"
+                      name="Cultivated_Land_Area_acres"
+                      value={form.Cultivated_Land_Area_acres}
+                      onChange={handleChange}
+                      step="0.1"
+                      min="0"
+                    />
+                  </div>
+                  <div>
+                    <label>Land ownership</label>
+                    <select
+                      name="Land_Ownership"
+                      value={form.Land_Ownership}
+                      onChange={handleChange}
+                    >
+                      <option>Owned</option>
+                      <option>Leased</option>
+                      <option>Shared</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label>Previous repayment history</label>
+                    <select
+                      name="Previous_Repayment_History"
+                      value={form.Previous_Repayment_History}
+                      onChange={handleChange}
+                    >
+                      <option>On-Time</option>
+                      <option>Delayed</option>
+                      <option>Defaulted</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label>Crop type</label>
+                    <select
+                      name="Crop_Type"
+                      value={form.Crop_Type}
+                      onChange={handleChange}
+                    >
+                      <option>Rice</option>
+                      <option>Wheat</option>
+                      <option>Maize</option>
+                      <option>Jowar</option>
+                      <option>Bajra</option>
+                      <option>Cotton</option>
+                      <option>Sugarcane</option>
+                      <option>Grapes</option>
+                      <option>Coffee</option>
+                      <option>Arecanut</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label>Cropping pattern</label>
+                    <select
+                      name="Cropping_Pattern"
+                      value={form.Cropping_Pattern}
+                      onChange={handleChange}
+                    >
+                      <option>Single</option>
+                      <option>Double</option>
+                      <option>Multiple</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label>{t("irrigationSource")}</label>
+                    <select
+                      name="Irrigation_Source"
+                      value={form.Irrigation_Source}
+                      onChange={handleChange}
+                    >
+                      <option>Canal</option>
+                      <option>Tubewell</option>
+                      <option>Borewell</option>
+                      <option>Open Well</option>
+                      <option>River</option>
+                      <option>Pond</option>
+                      <option>Rainfall</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label>{t("cultivationCost")}</label>
+                    <input
+                      type="number"
+                      name="Scale_of_Finance_INR"
+                      value={form.Scale_of_Finance_INR}
+                      onChange={handleChange}
+                      min="0"
+                    />
+                  </div>
+                  <div>
+                    <label>{t("yieldIndex")}</label>
+                    <input
+                      type="number"
+                      name="Farm_Income_Annual_INR"
+                      value={form.Farm_Income_Annual_INR}
+                      onChange={handleChange}
+                      min="0"
+                    />
+                  </div>
+                  <div>
+                    <label>{t("marketRiskIndex")}</label>
+                    <select
+                      name="Market_Risk"
+                      value={form.Market_Risk}
+                      onChange={handleChange}
+                    >
+                      <option>High</option>
+                      <option>Medium</option>
+                      <option>Low</option>
+                    </select>
+                  </div>
+                </div>
+                {error && <div className="error-text">{error}</div>}
+                <button className="primary" disabled={loading}>
+                  {loading ? "Calculating..." : t("runLoanCheck")}
+                </button>
+              </form>
+            </div>
+            <div className="card">
+              <div className="card-header">
+                <div className="card-title">HKCS Output</div>
+              </div>
+              {!result ? (
+                <p className="muted">
+                  Run the loan checker to see your HKCS score, risk grade and
+                  improvement tips.
+                </p>
+              ) : (
+                <div className="stack-v">
+                  <div className="stack-h">
+                    <div>
+                      <div className="muted">Final HKCS Score</div>
+                      <div className="score-badge">{result.finalScore}</div>
+                    </div>
+                    <span className="score-grade">{result.riskGrade}</span>
+                  </div>
+                  <table className="table">
+                    <thead>
+                      <tr>
+                        <th>Parameter</th>
+                        <th>Score</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {Object.entries(result.parameterScores).map(
+                        ([k, v]) => (
+                          <tr key={k}>
+                            <td>{k}</td>
+                            <td>{v}</td>
+                          </tr>
+                        )
+                      )}
+                    </tbody>
+                  </table>
+                  <div className="stack-v-tight">
+                    <strong>{t("explanationTitle")}</strong>
+                    <ul className="list">
+                      {result.explanations.length === 0 && (
+                        <li className="muted">
+                          Your profile looks strong on most parameters.
+                        </li>
+                      )}
+                      {result.explanations.map((e, i) => (
+                        <li key={i}>{e}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="stack-v-tight">
+                    <strong>{t("recommendationsTitle")}</strong>
+                    <ul className="list">
+                      {result.recommendations.map((r, i) => (
+                        <li key={i}>{r}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        );
+      }
+
+      function AuthPage({ onLogin }) {
+        const { t } = useLang();
+        const [username, setUsername] = React.useState("");
+        const [password, setPassword] = React.useState("");
+        const [loading, setLoading] = React.useState(false);
+        const [error, setError] = React.useState(null);
+        const [success, setSuccess] = React.useState(null);
+
+        async function handleSubmit(e) {
+          e.preventDefault();
+          setLoading(true);
+          setError(null);
+          setSuccess(null);
+          try {
+            const res = await fetch(`${API_BASE}/auth/login`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ username, password }),
+            });
+            const data = await res.json();
+            if (!res.ok) {
+              throw new Error(data.message || "Login failed");
+            }
+            onLogin(data);
+            setSuccess("Logged in successfully.");
+          } catch (err) {
+            setError(err.message);
+          } finally {
+            setLoading(false);
+          }
+        }
+
+        return (
+          <div className="auth-card card">
+            <div className="card-header">
+              <div className="stack-v-tight">
+                <div className="card-title">{t("login")}</div>
+                <span className="muted">
+                  Demo users: admin/admin123, farmer/farmer123
+                </span>
+              </div>
+            </div>
+            <form className="stack-v" onSubmit={handleSubmit}>
+              <div>
+                <label>{t("username")}</label>
+                <input
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                />
+              </div>
+              <div>
+                <label>{t("password")}</label>
+                <input
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+              </div>
+              {error && <div className="error-text">{error}</div>}
+              {success && <div className="success-text">{success}</div>}
+              <button className="primary" disabled={loading}>
+                {loading ? "Signing in..." : t("login")}
+              </button>
+            </form>
+          </div>
+        );
+      }
+
+      function AdminPage() {
+        const { t } = useLang();
+        const [rows, setRows] = React.useState([]);
+        const [loading, setLoading] = React.useState(false);
+        const [error, setError] = React.useState(null);
+
+        async function load() {
+          setLoading(true);
+          setError(null);
+          try {
+            const res = await fetch(`${API_BASE}/admin/applications`);
+            const data = await res.json();
+            if (!res.ok) throw new Error("Failed to load applications");
+            setRows(data);
+          } catch (err) {
+            setError(err.message);
+          } finally {
+            setLoading(false);
+          }
+        }
+
+        React.useEffect(() => {
+          load();
+        }, []);
+
+        return (
+          <div className="stack-v">
+            <div className="card">
+              <div className="card-header">
+                <div className="stack-v-tight">
+                  <div className="card-title">{t("admin")}</div>
+                  <span className="muted">{t("adminSubtitle")}</span>
+                </div>
+                <button className="primary" onClick={load} disabled={loading}>
+                  {loading ? "Refreshing..." : "Refresh"}
+                </button>
+              </div>
+              {error && <div className="error-text">{error}</div>}
+              <div className="admin-table">
+                <table className="table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Farmer</th>
+                      <th>Score</th>
+                      <th>Grade</th>
+                      <th>Land (acres)</th>
+                      <th>Crop</th>
+                      <th>Risk</th>
+                      <th>Created</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rows.length === 0 && (
+                      <tr>
+                        <td colSpan="8" className="muted">
+                          No HKCS calculations yet.
+                        </td>
+                      </tr>
+                    )}
+                    {rows.map((r) => (
+                      <tr key={r.id}>
+                        <td>{r.id}</td>
+                        <td>{r.farmerName}</td>
+                        <td>{r.result.finalScore}</td>
+                        <td>
+                          <span className="badge-soft">
+                            {r.result.riskGrade}
+                          </span>
+                        </td>
+                        <td>{r.input.land_area_acres}</td>
+                        <td>{r.input.crop_type}</td>
+                        <td>{r.input.market_risk_index}</td>
+                        <td style={{ fontSize: "0.7rem" }}>
+                          {new Date(r.createdAt).toLocaleString()}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<AppShell />);
+    </script>
+  </body>
+  </html>
+
